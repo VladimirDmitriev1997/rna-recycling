@@ -1,0 +1,52 @@
+[project]
+name = "rna-recycling"
+version = "0.1.0"
+description = "Numerical experiments for 'A Note on RNA Recycling' (normal/fractional diffusion with delayed source & finite-capacity closure)."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Your Name", email = "you@example.com" }]
+license = { text = "MIT" }
+
+# Core runtime deps
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "matplotlib>=3.7",
+    "tqdm>=4.66"
+]
+
+# ---- uv configuration (no scripts key; keep dev-dependencies here) ----
+[tool.uv]
+dev-dependencies = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+    "black>=24.0",
+    "pre-commit>=3.6",
+    "nbstripout>=0.7",
+    "ipykernel>=6.29",
+    "jupyter>=1.0"
+]
+
+# ---- console entry points: keep your short commands via `uv run <name>` ----
+[project.scripts]
+lint = "rna_recycling.tasks:lint"
+fmt = "rna_recycling.tasks:fmt"
+fmt-check = "rna_recycling.tasks:fmt_check"
+test = "rna_recycling.tasks:test"
+precommit = "rna_recycling.tasks:precommit"
+simulate = "rna_recycling.cli:main"
+rna-recycling = "rna_recycling.cli:main"
+
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+lint.select = ["E", "F", "W", "I", "UP"]
+lint.ignore = ["E501"]

@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+.dist/
+build/
+dist/
+
+# Environments
+.venv/
+.uv/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# VSCode
+.vscode/.ropeproject
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Plots / dumps
+*.png
+*.pdf
+*.svg
+*.npz
