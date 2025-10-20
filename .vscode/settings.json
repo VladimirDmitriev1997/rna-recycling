@@ -1,12 +1,35 @@
 {
   "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
   "python.testing.pytestEnabled": true,
-  "python.testing.pytestArgs": ["tests"],
-  "python.analysis.typeCheckingMode": "basic",
+  "python.testing.pytestArgs": [
+    "tests"
+  ],
+  // format on save, use Black from the venv
   "editor.formatOnSave": true,
-  "editor.codeActionsOnSave": {
-    "source.fixAll": "explicit",
-    "source.organizeImports": "explicit"
+  "[python]": {
+    "editor.defaultFormatter": "ms-python.black-formatter"
   },
-  "ruff.fixAll": true
+  // Ruff: use the venv binary explicitly
+  "ruff.enable": true,
+  "ruff.importStrategy": "fromEnvironment",
+  "ruff.path": [
+    "${workspaceFolder}/.venv/bin/ruff"
+  ],
+  "ruff.lint.args": [
+    "--select=E,F,W,I,UP",
+    "--ignore=E501"
+  ],
+  // Black: use the venv binary explicitly
+  "black-formatter.path": [
+    "${workspaceFolder}/.venv/bin/black"
+  ],
+  "black-formatter.args": [
+    "--line-length",
+    "100"
+  ],
+  // nice-to-have
+  "editor.codeActionsOnSave": {
+    "source.fixAll": true,
+    "source.organizeImports": true
+  }
 }
